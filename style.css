@@ -55,8 +55,10 @@ p,h1,h2,dl,dd,ol{margin:0}
 .card__media{position:relative;aspect-ratio:16/10;background:var(--photo);overflow:hidden;cursor:zoom-in;touch-action:pan-y}
 .slides{display:flex;height:100%;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .slides img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
-.slides__cap{position:absolute;top:10px;left:10px;max-width:calc(100% - 64px);background:rgba(0,54,89,.7);color:var(--cream);font-size:8.8px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;line-height:1.3;padding:5px 6px;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;pointer-events:none}
-.slides__ui{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;padding:10px;background:linear-gradient(rgba(0,54,89,0),rgba(20,41,61,.35))}
+.slides__cap{position:absolute;top:10px;left:10px;max-width:calc(100% - 64px);background:rgba(0,54,89,.7);color:var(--cream);font-size:8.8px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;line-height:1.3;padding:5px 6px;white-space:normal;pointer-events:none;z-index:3}
+/* the cut to 2 lines is on the inner text, without padding: overflow clips at its padding edge, so a padding there showed the 3rd line */
+.slides__capText{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.slides__ui{position:absolute;z-index:3;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;padding:10px;background:linear-gradient(rgba(0,54,89,0),rgba(20,41,61,.35))}
 .slides__ui button{width:30px;height:30px;border:0;padding:0;background:rgba(0,54,89,.7);color:var(--cream);font-size:17.6px;line-height:1}
 .slides__ui button:hover{background:var(--hover)}
 .slides__dots{margin-left:auto;display:flex;gap:5px}.slides__dots i{width:6px;height:6px;border-radius:50%;background:var(--cream);opacity:.45}.slides__dots i.on{opacity:1}
@@ -68,7 +70,7 @@ p,h1,h2,dl,dd,ol{margin:0}
 .kpis>div{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
 .kpis dt{font:500 17.28px/1.15 var(--serif);white-space:nowrap}.kpis dd{font-size:12.8px;line-height:1.35;color:var(--soft)}
 .card__text{font-size:14.08px;line-height:1.55;color:var(--soft);margin:0 0 16px}
-.card__actions{display:flex;flex-wrap:wrap;gap:8px}
+.card__actions{display:flex;flex-wrap:wrap;gap:8px}.card__actions[hidden]{display:none}
 .btn{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--dark);color:var(--cream);padding:12px 14px;font-size:10.56px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1}.btn:hover{background:var(--hover)}
 .card__note{margin-top:16px;font-size:11px;line-height:1.45;color:var(--faint)}
 .tourbar{display:block;flex:none;height:2px;background:linear-gradient(var(--dark),var(--dark)) no-repeat 0 0/0 100%}
@@ -129,7 +131,8 @@ p,h1,h2,dl,dd,ol{margin:0}
 .pin__sq{position:absolute;left:-6px;top:-6px;width:12px;height:12px;background:#fff;border:2px solid var(--dark);box-shadow:0 1px 2px rgba(0,25,45,.3)}
 .pin--g .pin__stem{background:rgba(0,54,89,.42)}
 .pin--g .pin__tag{left:11px;top:-16px;height:32px;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:0 8px;background:#fff;color:var(--dark);font-size:10px;letter-spacing:.02em;text-transform:none;font-variant-numeric:lining-nums tabular-nums;box-shadow:inset 0 0 0 1px rgba(0,54,89,.32),0 1px 2px rgba(0,25,45,.22),0 3px 8px -4px rgba(0,25,45,.35)}
-.pin--g .pin__tag i{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}.pin--g.is-mini .pin__tag{height:20px}
+.pin--g .pin__tag i{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}.pin--g.is-cmp .pin__tag{height:26px;top:-13px;gap:2px;padding:0 6px;font-size:8.5px}.pin--g.is-cmp .pin__tag i{font-size:7.5px}.pin--g.is-cmp .pin__tag b{font-size:9px}
+.pin__lead{position:absolute;left:0;top:0;height:0;border-top:1px solid rgba(0,54,89,.75);transform-origin:0 0;pointer-events:none;display:none}.pin.is-lead .pin__lead{display:block}
 .pin--g .pin__tag b{color:var(--dark);font-size:11px;font-weight:700;line-height:1}
 .pin--g .pin__tag span{color:var(--soft);font-weight:600;line-height:1}
 .pin--g:hover .pin__tag{background:var(--light)}.pin--g:hover .pin__sq{background:var(--gold)}
@@ -177,7 +180,7 @@ dialog::backdrop{background:rgba(0,54,89,.72)}
  .lang button{padding:7px 8px}
  .tools{left:0;right:0;bottom:0;transform:none;max-width:none;height:calc(52px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
  .tools::-webkit-scrollbar{display:none}
- .tool>span{display:none}.tool{padding:0 16px}.tools.tight .tool,.tools.tight .tool.bare{padding:0 16px}#tSun{width:96px}
+ .tool>span{display:none}.tool{padding:0 13px}.tools.tight .tool,.tools.tight .tool.bare{padding:0 13px}#tSun{width:96px}
  .compass{top:64px;bottom:auto;right:10px;width:44px;height:44px;padding:3px}
  .hint{bottom:calc(102px + env(safe-area-inset-bottom));font-size:11px;max-width:calc(100vw - 24px)}
  .credit{left:10px;right:10px;bottom:calc(56px + env(safe-area-inset-bottom));max-width:none;font-size:9px;line-height:1.35;padding:2px 6px;white-space:normal;text-overflow:clip}
@@ -222,3 +225,41 @@ dialog::backdrop{background:rgba(0,54,89,.72)}
 @media (max-width:760px){.arealist .is-g button{padding:9px 12px}}
 /* Photo caption in the narrower card (344 px): smaller type so every caption fits in two lines, clear of the close button */
 @media (min-width:761px) and (max-width:1180px){.slides__cap{max-width:calc(100% - 58px);font-size:8px;letter-spacing:.02em;padding:5px}}
+
+/* ---- Rounded corners and compass (one pattern, Vieira Mello): 12 px big panels and the bottom bar, 8 px inner boxes and buttons,
+   6 px labels and tags. Inner pieces are clipped by the outer box (overflow hidden), so lists, headers and scrollbars never leak at a corner.
+   Shadows are box-shadows, so they follow the radius. */
+:root{--r-lg:12px;--r-md:8px;--r-sm:6px}
+.index,.card,.tools,.datepop,dialog{border-radius:var(--r-lg)}
+.tools{overflow:hidden}
+.facts{border-radius:var(--r-md);overflow:hidden}
+.lang{border-radius:var(--r-md);overflow:hidden}
+.top__ver,.credit,.mlabel{border-radius:var(--r-sm)}
+.hint,.walkpad button,.datepop input{border-radius:var(--r-md)}
+.btn,.card__close,.box__close,.sheet__close,.slides__ui button,.photobox__prev,.photobox__next,.sheetbox__tabs button{border-radius:var(--r-md)}
+.slides__cap{border-radius:var(--r-sm)}
+.index__note{border-radius:0 0 var(--r-lg) var(--r-lg)}
+.card__scroll{border-radius:var(--r-lg) var(--r-lg) 0 0}
+.photobox__stage,.sheetbox img{border-radius:var(--r-md);overflow:hidden}
+/* list: the divider lines move from the buttons to the rows, so a rounded (selected) item has no curved line under it */
+.arealist button{border-radius:var(--r-md)}
+.arealist>li:not(.glist){border-bottom:1px solid var(--line)}
+.arealist>li>button{border-bottom:0}
+.glist__sq::before{border-radius:2px}
+/* 3D labels */
+.pin__tag,.pin--g .pin__tag{border-radius:var(--r-sm)}
+.pin__sq{border-radius:3px}.pin--g.is-sel .pin__sq{border-radius:4px}
+@media (max-width:760px){
+ .index,.card{border-radius:var(--r-lg) var(--r-lg) 0 0}
+ .tools{border-radius:var(--r-lg) var(--r-lg) 0 0}
+}
+
+/* Compass: no box, just the needle and the N over the scene. Dark blue with a white outline on the north half, white with a dark blue outline
+   on the south half, and a soft shadow: it reads on sky, grass and white roofs. Click and rotation are the same (ui.js turns #north). */
+.compass{background:none;box-shadow:none;border-radius:50%;-webkit-tap-highlight-color:transparent}
+.compass svg{overflow:visible;transform:scale(1.22);filter:drop-shadow(0 1px 2px rgba(0,25,45,.55))}
+.compass circle{display:none}
+.compass .n{fill:var(--dark);stroke:#fff;stroke-width:1.7;stroke-linejoin:round;paint-order:stroke fill}
+.compass .s{fill:#fff;stroke:var(--dark);stroke-width:1.3;stroke-linejoin:round}
+.compass text{fill:var(--dark);stroke:#fff;stroke-width:2.6;stroke-linejoin:round;paint-order:stroke fill}
+.compass:hover .n{fill:var(--mid)}
