@@ -263,3 +263,12 @@ dialog::backdrop{background:rgba(0,54,89,.72)}
 .compass .s{fill:#fff;stroke:var(--dark);stroke-width:1.3;stroke-linejoin:round}
 .compass text{fill:var(--dark);stroke:#fff;stroke-width:2.6;stroke-linejoin:round;paint-order:stroke fill}
 .compass:hover .n{fill:var(--mid)}
+
+/* Audit round 2 (same tokens): the tooltip (motion.js, #m-tip), the sheet grip, the cross-fade ghost image of the dialogs, and the focus rings
+   of boxless buttons, which follow the radius. */
+#m-tip{border-radius:var(--r-sm)}
+.sheet__grip{border-radius:2px}
+.sheetbox img,.photobox img{border-radius:var(--r-md)}
+.index__toggle,.note__more,.index__links button,.index__links a,.top__brand,.glist__toggle,.glist__sort{border-radius:var(--r-sm)}
+.card__nav button:first-child{border-bottom-left-radius:var(--r-lg)}
+.card__nav button:last-child{border-bottom-right-radius:var(--r-lg)}
